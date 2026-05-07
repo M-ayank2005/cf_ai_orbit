@@ -1,0 +1,23 @@
+name = "cf-ai-orbit-worker"
+main = "src/index.ts"
+compatibility_date = "2024-04-01"
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "CHAT_SESSION"
+class_name = "ChatSession"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["ChatSession"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "orbit_db"
+database_id = "your-d1-id"
+
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "orbit_index"
